@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistiques - Gestion des Salles</title>
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Gestion Salles</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="../dashboard/dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Tableau de bord</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../rooms/rooms.html">
+                            <i class="fas fa-door-open"></i>
+                            <span>Salles</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="statistics.html">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Statistiques</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <h1>Statistiques</h1>
+                </div>
+                <div class="navbar-right">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar-placeholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span>Administrateur</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Statistics Content -->
+            <div class="statistics-content">
+                <!-- Header avec filtres -->
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <h2>Analyses et rapports</h2>
+                        <p>Consultez les statistiques d'utilisation de vos salles</p>
+                    </div>
+                    <div class="page-header-right">
+                        <div class="export-buttons">
+                            <button class="btn btn-outline" onclick="exportToPDF()">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </button>
+                            <button class="btn btn-outline" onclick="exportToExcel()">
+                                <i class="fas fa-file-excel"></i> Excel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filtres de période -->
+                <div class="filters-section">
+                    <div class="filter-group">
+                        <label class="filter-label">Période</label>
+                        <select class="filter-select" id="periodFilter">
+                            <option value="week">Cette semaine</option>
+                            <option value="month" selected>Ce mois</option>
+                            <option value="quarter">Ce trimestre</option>
+                            <option value="year">Cette année</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Salle</label>
+                        <select class="filter-select" id="roomFilter">
+                            <option value="all">Toutes les salles</option>
+                            <option value="A101">Salle A101</option>
+                            <option value="B205">Salle B205</option>
+                            <option value="C301">Salle C301</option>
+                            <option value="AMPH-A">Amphithéâtre A</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Type de graphique</label>
+                        <select class="filter-select" id="chartTypeFilter">
+                            <option value="bar">Graphique en barres</option>
+                            <option value="line">Graphique en ligne</option>
+                            <option value="pie">Graphique circulaire</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="applyFilters()">
+                        <i class="fas fa-filter"></i> Appliquer
+                    </button>
+                </div>
+
+                <!-- Métriques clés -->
+                <div class="grid-4" id="metricsCards">
+                    <!-- Les métriques seront générées par JavaScript -->
+                </div>
+
+                <!-- Graphiques -->
+                <div class="grid-2">
+                    <!-- Occupation par salle -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Occupation par salle</h3>
+                            <div class="chart-controls">
+                                <button class="btn btn-sm btn-outline" onclick="refreshChart('occupationChart')">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <canvas id="occupationChart" width="400" height="300"></canvas>
+                    </div>
+
+                    <!-- Taux d'utilisation -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Taux d'utilisation</h3>
+                            <div class="chart-controls">
+                                <button class="btn btn-sm btn-outline" onclick="refreshChart('utilizationChart')">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <canvas id="utilizationChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+
+                <!-- Graphiques supplémentaires -->
+                <div class="grid-2">
+                    <!-- Réservations par jour -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Réservations par jour</h3>
+                            <div class="chart-controls">
+                                <button class="btn btn-sm btn-outline" onclick="refreshChart('reservationsChart')">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <canvas id="reservationsChart" width="400" height="300"></canvas>
+                    </div>
+
+                    <!-- Équipements les plus utilisés -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Équipements les plus utilisés</h3>
+                            <div class="chart-controls">
+                                <button class="btn btn-sm btn-outline" onclick="refreshChart('equipmentChart')">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <canvas id="equipmentChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tableau de données détaillées -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Données détaillées</h3>
+                        <div class="chart-controls">
+                            <button class="btn btn-sm btn-primary" onclick="exportTableData()">
+                                <i class="fas fa-download"></i> Exporter
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="table" id="statisticsTable">
+                            <thead>
+                                <tr>
+                                    <th data-sort="room">Salle</th>
+                                    <th data-sort="capacity">Capacité</th>
+                                    <th data-sort="reservations">Réservations</th>
+                                    <th data-sort="hours">Heures utilisées</th>
+                                    <th data-sort="utilization">Taux d'utilisation</th>
+                                    <th data-sort="equipment">Équipements</th>
+                                </tr>
+                            </thead>
+                            <tbody id="statisticsTableBody">
+                                <!-- Les données seront générées par JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal d'export -->
+    <div class="modal-overlay" id="exportModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Exporter les données</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <div class="form-group">
+                        <label class="form-label">Format d'export</label>
+                        <select class="form-select" id="exportFormat">
+                            <option value="pdf">PDF</option>
+                            <option value="excel">Excel</option>
+                            <option value="csv">CSV</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Période</label>
+                        <select class="form-select" id="exportPeriod">
+                            <option value="current">Période actuelle</option>
+                            <option value="last-month">Mois dernier</option>
+                            <option value="last-quarter">Trimestre dernier</option>
+                            <option value="last-year">Année dernière</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Inclure</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="includeGraphs" checked>
+                                <span>Graphiques</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="includeTables" checked>
+                                <span>Tableaux de données</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="includeMetrics" checked>
+                                <span>Métriques clés</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeExportModal()">Annuler</button>
+                <button class="btn btn-primary" onclick="confirmExport()">Exporter</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+    <script src="statistics.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Salles - Accueil</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Gestion Salles</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active">
+                        <a href="pages/dashboard/dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Tableau de bord</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="pages/rooms/rooms.html">
+                            <i class="fas fa-door-open"></i>
+                            <span>Salles</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="pages/statistics/statistics.html">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Statistiques</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <h1>Bienvenue dans votre système de gestion des salles</h1>
+                </div>
+                <div class="navbar-right">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar-placeholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span>Administrateur</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Welcome Content -->
+            <div class="welcome-content">
+                <div class="welcome-hero">
+                    <h2>Gestion des Salles de Cours</h2>
+                    <p>Gérez efficacement vos salles de cours et TD avec notre interface moderne et intuitive.</p>
+                    
+                    <div class="quick-actions">
+                        <a href="pages/dashboard/dashboard.html" class="btn btn-primary">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Accéder au tableau de bord
+                        </a>
+                        <a href="pages/rooms/rooms.html" class="btn btn-secondary">
+                            <i class="fas fa-door-open"></i>
+                            Voir toutes les salles
+                        </a>
+                    </div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Tableau de bord</h3>
+                        <p>Vue d'ensemble complète avec statistiques en temps réel</p>
+                        <a href="pages/dashboard/dashboard.html" class="feature-link">Accéder</a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-door-open"></i>
+                        <h3>Gestion des salles</h3>
+                        <p>Consultez et gérez toutes vos salles de cours</p>
+                        <a href="pages/rooms/rooms.html" class="feature-link">Accéder</a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Statistiques</h3>
+                        <p>Analyses détaillées et rapports d'occupation</p>
+                        <a href="pages/statistics/statistics.html" class="feature-link">Accéder</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

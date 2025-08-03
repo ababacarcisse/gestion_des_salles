@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Salles - Gestion des Salles</title>
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Gestion Salles</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="../dashboard/dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Tableau de bord</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="rooms.html">
+                            <i class="fas fa-door-open"></i>
+                            <span>Salles</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../statistics/statistics.html">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Statistiques</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <h1>Gestion des Salles</h1>
+                </div>
+                <div class="navbar-right">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar-placeholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span>Administrateur</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Rooms Content -->
+            <div class="rooms-content">
+                <!-- Header avec actions -->
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <h2>Toutes les salles</h2>
+                        <p>Gérez vos salles de cours et TD</p>
+                    </div>
+                    <div class="page-header-right">
+                        <button class="btn btn-primary" onclick="addNewRoom()">
+                            <i class="fas fa-plus"></i>
+                            Ajouter une salle
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filtres et recherche -->
+                <div class="search-filter-container">
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Rechercher une salle..." data-target=".room-card">
+                    </div>
+                    <div class="filter-group">
+                        <select class="filter-select" data-target=".room-card" id="statusFilter">
+                            <option value="all">Tous les statuts</option>
+                            <option value="available">Disponible</option>
+                            <option value="occupied">Occupée</option>
+                            <option value="maintenance">Maintenance</option>
+                        </select>
+                        <select class="filter-select" data-target=".room-card" id="capacityFilter">
+                            <option value="all">Toutes capacités</option>
+                            <option value="15">15 places</option>
+                            <option value="30">30 places</option>
+                            <option value="50">50 places</option>
+                            <option value="100">100 places</option>
+                        </select>
+                        <select class="filter-select" data-target=".room-card" id="equipmentFilter">
+                            <option value="all">Tous équipements</option>
+                            <option value="projecteur">Projecteur</option>
+                            <option value="tableau">Tableau</option>
+                            <option value="wifi">WiFi</option>
+                            <option value="climatisation">Climatisation</option>
+                            <option value="ordinateurs">Ordinateurs</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Grille des salles -->
+                <div class="grid-3" id="roomsGrid">
+                    <!-- Les salles seront générées par JavaScript -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-container">
+                    <div class="pagination-info">
+                        <span id="paginationInfo">Affichage 1-10 sur 10 salles</span>
+                    </div>
+                    <div class="pagination-controls">
+                        <button class="btn btn-sm btn-outline" onclick="previousPage()" id="prevBtn" disabled>
+                            <i class="fas fa-chevron-left"></i> Précédent
+                        </button>
+                        <div class="pagination-numbers" id="paginationNumbers">
+                            <button class="btn btn-sm btn-primary">1</button>
+                        </div>
+                        <button class="btn btn-sm btn-outline" onclick="nextPage()" id="nextBtn" disabled>
+                            Suivant <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal pour ajouter/modifier une salle -->
+    <div class="modal-overlay" id="roomModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Ajouter une nouvelle salle</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="roomForm">
+                    <input type="hidden" name="roomId" id="roomId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Nom de la salle *</label>
+                            <input type="text" class="form-input" name="roomName" id="roomName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Numéro de salle *</label>
+                            <input type="text" class="form-input" name="roomNumber" id="roomNumber" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Capacité *</label>
+                            <select class="form-select" name="capacity" id="capacity" required>
+                                <option value="">Sélectionner une capacité</option>
+                                <option value="15">15 places</option>
+                                <option value="30">30 places</option>
+                                <option value="50">50 places</option>
+                                <option value="100">100 places</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Étage *</label>
+                            <input type="number" class="form-input" name="floor" id="floor" min="0" max="10" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Statut *</label>
+                        <select class="form-select" name="status" id="status" required>
+                            <option value="available">Disponible</option>
+                            <option value="occupied">Occupée</option>
+                            <option value="maintenance">Maintenance</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Équipements</label>
+                        <div class="equipment-checkboxes">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="equipment" value="projecteur" id="equipment-projecteur">
+                                <span>Projecteur</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="equipment" value="tableau" id="equipment-tableau">
+                                <span>Tableau</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="equipment" value="wifi" id="equipment-wifi">
+                                <span>WiFi</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="equipment" value="climatisation" id="equipment-climatisation">
+                                <span>Climatisation</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="equipment" value="ordinateurs" id="equipment-ordinateurs">
+                                <span>Ordinateurs</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-textarea" name="description" id="description" rows="3" placeholder="Description de la salle..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeRoomModal()">Annuler</button>
+                <button class="btn btn-primary" onclick="submitRoomForm()" id="submitBtn">Ajouter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmation de suppression -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Confirmer la suppression</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Êtes-vous sûr de vouloir supprimer cette salle ?</p>
+                <p><strong id="deleteRoomName"></strong></p>
+                <p class="text-warning">Cette action est irréversible.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Annuler</button>
+                <button class="btn btn-danger" onclick="confirmDeleteRoom()">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+    <script src="rooms.js"></script>
+</body>
+</html>

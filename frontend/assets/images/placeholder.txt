@@ -1,0 +1,7 @@
+ Ce dossier contient les images de l'application.
+
+Images utilisées :
+- avatar.jpg : Image de profil utilisateur (placeholder utilisé)
+- room-*.jpg : Images des salles (optionnel)
+
+Les images sont gérées avec des fallbacks vers des placeholders en ligne.

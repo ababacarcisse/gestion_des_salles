@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord - Gestion des Salles</title>
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Gestion Salles</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active">
+                        <a href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Tableau de bord</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../rooms/rooms.html">
+                            <i class="fas fa-door-open"></i>
+                            <span>Salles</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../statistics/statistics.html">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Statistiques</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <h1>Tableau de bord</h1>
+                </div>
+                <div class="navbar-right">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar-placeholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span>Administrateur</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Stats Cards -->
+                <div class="grid-4" id="statsCards">
+                    <!-- Les cartes de statistiques seront générées par JavaScript -->
+                </div>
+
+                <!-- Charts Section -->
+                <div class="grid-2">
+                    <!-- Occupation Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Occupation en temps réel</h3>
+                            <div class="chart-controls">
+                                <select class="chart-filter" id="occupationFilter">
+                                    <option value="today">Aujourd'hui</option>
+                                    <option value="week">Cette semaine</option>
+                                    <option value="month">Ce mois</option>
+                                </select>
+                            </div>
+                        </div>
+                        <canvas id="occupationChart" width="400" height="300"></canvas>
+                    </div>
+
+                    <!-- Recent Reservations -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Réservations récentes</h3>
+                            <button class="btn btn-sm btn-primary" onclick="viewAllReservations()">
+                                Voir tout
+                            </button>
+                        </div>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Salle</th>
+                                        <th>Date</th>
+                                        <th>Heure</th>
+                                        <th>Statut</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentReservations">
+                                    <!-- Les réservations seront générées par JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Available Rooms -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Salles disponibles actuellement</h3>
+                        <div class="chart-controls">
+                            <select class="chart-filter" id="capacityFilter">
+                                <option value="all">Toutes capacités</option>
+                                <option value="15">15 places</option>
+                                <option value="30">30 places</option>
+                                <option value="50">50 places</option>
+                                <option value="100">100 places</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid-3" id="availableRooms">
+                        <!-- Les salles disponibles seront générées par JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Actions rapides</h3>
+                    </div>
+                    <div class="quick-actions-grid">
+                        <button class="quick-action-btn" onclick="addNewRoom()">
+                            <i class="fas fa-plus"></i>
+                            <span>Ajouter une salle</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="createReservation()">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span>Nouvelle réservation</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="generateReport()">
+                            <i class="fas fa-file-export"></i>
+                            <span>Générer rapport</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="viewStatistics()">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Voir statistiques</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal pour ajouter une salle -->
+    <div class="modal-overlay" id="addRoomModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Ajouter une nouvelle salle</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addRoomForm">
+                    <div class="form-group">
+                        <label class="form-label">Nom de la salle</label>
+                        <input type="text" class="form-input" name="roomName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Numéro de salle</label>
+                        <input type="text" class="form-input" name="roomNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Capacité</label>
+                        <select class="form-select" name="capacity" required>
+                            <option value="">Sélectionner une capacité</option>
+                            <option value="15">15 places</option>
+                            <option value="30">30 places</option>
+                            <option value="50">50 places</option>
+                            <option value="100">100 places</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Étage</label>
+                        <input type="number" class="form-input" name="floor" min="0" max="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Équipements</label>
+                        <div class="equipment-checkboxes">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="equipment" value="projecteur">
+                                <span>Projecteur</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="equipment" value="tableau">
+                                <span>Tableau</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="equipment" value="wifi">
+                                <span>WiFi</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="equipment" value="climatisation">
+                                <span>Climatisation</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="equipment" value="ordinateurs">
+                                <span>Ordinateurs</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-textarea" name="description" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('addRoomModal')">Annuler</button>
+                <button class="btn btn-primary" onclick="submitAddRoom()">Ajouter</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html> 

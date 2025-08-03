@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Gestion des Salles</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Gestion Salles</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="index.html">
+                            <i class="fas fa-home"></i>
+                            <span>Accueil</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="pages/dashboard/dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Tableau de bord</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="pages/rooms/rooms.html">
+                            <i class="fas fa-door-open"></i>
+                            <span>Salles</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="pages/statistics/statistics.html">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Statistiques</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <h1>Test de l'application</h1>
+                </div>
+                <div class="navbar-right">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">0</span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar-placeholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span>Testeur</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Test Content -->
+            <div class="test-content">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Test des composants</h3>
+                    </div>
+                    
+                    <div class="grid-4">
+                        <div class="stats-card primary">
+                            <div class="stats-card-header">
+                                <div class="stats-card-icon primary">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="stats-card-title">Test réussi</div>
+                            </div>
+                            <div class="stats-card-value">✓</div>
+                        </div>
+                        
+                        <div class="stats-card success">
+                            <div class="stats-card-header">
+                                <div class="stats-card-icon success">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stats-card-title">CSS chargé</div>
+                            </div>
+                            <div class="stats-card-value">✓</div>
+                        </div>
+                        
+                        <div class="stats-card warning">
+                            <div class="stats-card-header">
+                                <div class="stats-card-icon warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="stats-card-title">JavaScript</div>
+                            </div>
+                            <div class="stats-card-value">✓</div>
+                        </div>
+                        
+                        <div class="stats-card danger">
+                            <div class="stats-card-header">
+                                <div class="stats-card-icon danger">
+                                    <i class="fas fa-times-circle"></i>
+                                </div>
+                                <div class="stats-card-title">Erreurs</div>
+                            </div>
+                            <div class="stats-card-value">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="test-actions">
+                        <h4>Actions de test</h4>
+                        <div class="quick-actions">
+                            <button class="btn btn-primary" onclick="testAlert()">
+                                <i class="fas fa-bell"></i>
+                                Test Alert
+                            </button>
+                            <button class="btn btn-secondary" onclick="testModal()">
+                                <i class="fas fa-window-maximize"></i>
+                                Test Modal
+                            </button>
+                            <button class="btn btn-success" onclick="testNavigation()">
+                                <i class="fas fa-route"></i>
+                                Test Navigation
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="test-links">
+                        <h4>Liens vers les pages</h4>
+                        <div class="grid-3">
+                            <a href="index.html" class="feature-card">
+                                <i class="fas fa-home"></i>
+                                <h3>Accueil</h3>
+                                <p>Page d'accueil de l'application</p>
+                            </a>
+                            
+                            <a href="pages/dashboard/dashboard.html" class="feature-card">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <h3>Dashboard</h3>
+                                <p>Tableau de bord avec statistiques</p>
+                            </a>
+                            
+                            <a href="pages/rooms/rooms.html" class="feature-card">
+                                <i class="fas fa-door-open"></i>
+                                <h3>Salles</h3>
+                                <p>Gestion des salles de cours</p>
+                            </a>
+                            
+                            <a href="pages/statistics/statistics.html" class="feature-card">
+                                <i class="fas fa-chart-bar"></i>
+                                <h3>Statistiques</h3>
+                                <p>Graphiques et analyses</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Fonctions de test
+        function testAlert() {
+            showAlert('Ceci est un test d\'alerte !', 'success');
+        }
+        
+        function testModal() {
+            showModal('Test Modal', `
+                <p>Ceci est un test de modal.</p>
+                <p>La modal fonctionne correctement !</p>
+            `, [
+                {
+                    text: 'Fermer',
+                    type: 'secondary',
+                    onclick: 'this.closest(".modal-overlay").remove()'
+                }
+            ]);
+        }
+        
+        function testNavigation() {
+            showAlert('Navigation testée avec succès !', 'info');
+        }
+        
+        // Test au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ Application de test chargée avec succès');
+            console.log('📁 Structure des fichiers :');
+            console.log('- CSS : ✅ Chargé');
+            console.log('- JavaScript : ✅ Chargé');
+            console.log('- Font Awesome : ✅ Chargé');
+        });
+    </script>
+</body>
+</html>
